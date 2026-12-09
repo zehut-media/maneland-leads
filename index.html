@@ -443,7 +443,7 @@ async function start(code) {
 }
 
 $("#gateForm").addEventListener("submit", async (e) => {
-  e.preventDefault(); const code = $("#code").value.trim(); $("#err").textContent = "";
+  e.preventDefault(); const code = $("#code").value.trim().toLowerCase(); $("#err").textContent = "";
   try { await start(code); setCode(code); } catch { $("#err").textContent = "הקוד לא נכון. כדאי לבדוק אותו ולנסות שוב."; }
 });
 const saved = getCode();
