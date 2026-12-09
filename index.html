@@ -72,6 +72,12 @@ h1{font-weight:500;font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:18px
 .stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:28px}
 .stat .core{padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:150px}
 .stat.big{grid-row:span 2}
+.stat[data-go]{cursor:pointer;transition:transform .6s var(--ease)}
+.stat[data-go]:hover{transform:translateY(-2px)}
+.stat[data-go]:active{transform:scale(.99)}
+.stat[data-go]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stat .go{font-size:13px;color:var(--faint);transition:color .5s var(--ease)}
+.stat[data-go]:hover .go{color:var(--accent)}
 .stat.big .core{min-height:314px}
 .stat .label{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .stat .value{font-size:56px;font-weight:500;line-height:1}
@@ -120,6 +126,17 @@ h1{font-weight:500;font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:18px
 .box h4{margin:0 0 6px;font-weight:500;font-size:13px;color:var(--muted);letter-spacing:.02em}
 .box p{margin:0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .box.full{grid-column:1/-1}
+.convo{display:flex;flex-direction:column;gap:8px;padding:16px}
+.convo h4{margin-bottom:4px}
+.bub{max-width:min(78%,560px);border-radius:18px;padding:9px 14px 10px}
+.bub .bw{font-size:12px;color:var(--muted);margin-bottom:2px}
+.bub p{margin:0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.bub.them{align-self:flex-start;background:var(--panel);box-shadow:0 0 0 1px var(--line);border-start-start-radius:6px}
+.bub.us{align-self:flex-end;background:var(--accent-soft);border-start-end-radius:6px}
+.bub.us .bw{color:var(--accent)}
+.bub.media p{color:var(--muted);font-style:italic}
+@media (max-width:600px){.bub{max-width:90%}.convo{padding:12px}.detail{padding:0 12px 16px}}
+.sep{align-self:center;font-size:12px;color:var(--faint);margin:6px 0 2px}
 .row[open]{box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .empty{padding:36px;text-align:center;color:var(--muted)}
 .more{display:block;margin:18px auto 0}
@@ -201,9 +218,9 @@ footer{margin-top:40px;color:var(--faint);font-size:13px}
     <p class="lede" id="lede">—</p>
     <div class="meta">
       <div class="seg" role="group" aria-label="תקופה">
-        <button data-period="7" aria-pressed="true">7 ימים</button>
+        <button data-period="7" aria-pressed="false">7 ימים</button>
         <button data-period="30" aria-pressed="false">30 יום</button>
-        <button data-period="all" aria-pressed="false">הכול</button>
+        <button data-period="all" aria-pressed="true">הכול</button>
       </div>
       <button class="btn" id="notifyBtn" type="button" aria-pressed="false"><span id="notifyLabel">התראות על פניות חדשות</span> <span class="ico" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span></button>
@@ -220,31 +237,32 @@ footer{margin-top:40px;color:var(--faint);font-size:13px}
   </header>
 
   <section class="stats rise" aria-label="מספרים">
-    <div class="shell stat big"><div class="core">
+    <div class="shell stat big" data-go="lead" role="button" tabindex="0"><div class="core">
       <div class="label"><span class="dot" style="background:var(--accent)"></span>לידים רלוונטיים</div>
       <div><div class="value num" id="kLeads">—</div>
       <div class="sub" id="kLeadsSub">—</div></div>
       <div class="bar" id="kBar" aria-hidden="true"></div>
+      <div class="go">לחיצה מציגה את כל הלידים ←</div>
     </div></div>
-    <div class="shell stat"><div class="core">
+    <div class="shell stat" data-go="whatsapp" role="button" tabindex="0"><div class="core">
       <div class="label"><span class="dot" style="background:var(--ok)"></span>הועברו לצוות המכירות</div>
       <div class="value num" id="kWa">—</div>
-      <div class="sub">קיבלו תשובה ואת מספר הוואטסאפ</div>
+      <div class="sub">קיבלו תשובה ואת מספר הוואטסאפ. לחיצה לרשימה ←</div>
     </div></div>
-    <div class="shell stat"><div class="core">
+    <div class="shell stat" data-go="new" role="button" tabindex="0"><div class="core">
       <div class="label"><span class="dot" style="background:var(--warn)"></span>ממתינות לתשובה</div>
       <div class="value num" id="kNew">—</div>
       <div class="sub" id="kNewSub">—</div>
     </div></div>
-    <div class="shell stat"><div class="core">
+    <div class="shell stat" data-go="answered" role="button" tabindex="0"><div class="core">
       <div class="label"><span class="dot" style="background:var(--ok)"></span>קיבלו תשובה</div>
       <div class="value num" id="kReplied">—</div>
       <div class="sub" id="kRepliedSub">—</div>
     </div></div>
-    <div class="shell stat"><div class="core">
+    <div class="shell stat" data-go="not" role="button" tabindex="0"><div class="core">
       <div class="label"><span class="dot" style="background:var(--off)"></span>לא רלוונטיות</div>
       <div class="value num" id="kNot">—</div>
-      <div class="sub">ספקים, הצעות שירות ותגובות כלליות</div>
+      <div class="sub">ספקים, הצעות שירות ותגובות כלליות. לחיצה מציגה מה שלחו ←</div>
     </div></div>
   </section>
 
@@ -256,13 +274,16 @@ footer{margin-top:40px;color:var(--faint);font-size:13px}
 
   <section class="section rise" id="all">
     <h2>כל הפניות</h2>
-    <p class="hint">לחיצה על פנייה פותחת מה ביקשו ומה ענינו.</p>
+    <p class="hint">לחיצה על פנייה פותחת את השיחה עצמה: מה כתבו לנו ומה ענינו, מילה במילה.</p>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="סינון">
         <button class="chip" data-f="all" aria-pressed="true">הכול<span class="n num"></span></button>
         <button class="chip" data-f="lead" aria-pressed="false">לידים רלוונטיים<span class="n num"></span></button>
         <button class="chip" data-f="check" aria-pressed="false">לבדיקה<span class="n num"></span></button>
         <button class="chip" data-f="not" aria-pressed="false">לא רלוונטי<span class="n num"></span></button>
+        <button class="chip" data-f="whatsapp" aria-pressed="false">הועברו לוואטסאפ<span class="n num"></span></button>
+        <button class="chip" data-f="answered" aria-pressed="false">קיבלו תשובה<span class="n num"></span></button>
+        <button class="chip" data-f="new" aria-pressed="false">ממתינות<span class="n num"></span></button>
       </div>
       <input class="search" id="q" type="search" placeholder="חיפוש לפי שם" aria-label="חיפוש לפי שם">
     </div>
@@ -294,11 +315,15 @@ const KEY = "mnl-leads-code";
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
+const FILTERS = {
+  all: () => true, lead: (l) => l.relevance === "lead", check: (l) => l.relevance === "check", not: (l) => l.relevance === "not",
+  whatsapp: (l) => l.status === "whatsapp", answered: (l) => l.status === "whatsapp" || l.status === "replied", new: (l) => l.status === "new",
+};
 const REL = { lead: ["ליד רלוונטי", "b-lead"], check: ["לבדיקה", "b-check"], not: ["לא ליד", "b-not"] };
 const ST = { whatsapp: ["הועבר לוואטסאפ", "s-whatsapp"], replied: ["נענתה", "s-replied"], new: ["ממתינה", "s-new"], noreply: ["לא נענתה", "s-noreply"] };
 const CH = { dm: "הודעה פרטית", comment: "תגובה בפוסט", tag: "תיוג בסטורי", story: "תגובה לסטורי" };
 
-let DATA = null, period = "7", filter = "all", shown = 25, lastStamp = null;
+let DATA = null, period = "all", filter = "all", shown = 25, lastStamp = null;
 
 /* ---------- decrypt ---------- */
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -379,11 +404,11 @@ function render() {
 
   // chips counts
   document.querySelectorAll(".chip").forEach((c) => {
-    const f = c.dataset.f; $(".n", c).textContent = f === "all" ? P.length : cnt((l) => l.relevance === f);
+    $(".n", c).textContent = cnt(FILTERS[c.dataset.f]);
   });
 
   const q = $("#q").value.trim().toLowerCase();
-  const rows = P.filter((l) => (filter === "all" || l.relevance === filter) &&
+  const rows = P.filter((l) => FILTERS[filter](l) &&
     (!q || (l.name + " " + (l.handle || "")).toLowerCase().includes(q)));
   const list = $("#list");
   list.replaceChildren(...rows.slice(0, shown).map((l) => row(l, now)));
@@ -408,7 +433,22 @@ function row(l, now) {
   d.append(s);
   const det = el("div", "detail");
   const box = (h, p, full) => { const x = el("div", "box" + (full ? " full" : "")); const pp = el("p", null, p); pp.dir = "auto"; x.append(el("h4", null, h), pp); return x; };
-  det.append(box("מה ביקשו", l.asked), box("מה ענינו", l.reply || (l.status === "new" ? "עוד לא ענינו. ייענה בסבב הקרוב." : "לא ענינו, כי זה לא רלוונטי.")));
+  if (l.thread && l.thread.length) {
+    det.append(box("בקצרה", l.asked, true));
+    const cv = el("div", "box full convo"); cv.append(el("h4", null, "השיחה המלאה"));
+    let prev = null;
+    for (const m of l.thread) {
+      if (m.sep) { prev = null; const sp = el("div", "sep", m.sep.replace(", ", " · ")); sp.dir = "ltr"; cv.append(sp); continue; }
+      const b = el("div", "bub " + (m.from === "us" ? "us" : "them") + (m.media ? " media" : ""));
+      const p = el("p", null, m.media ? "נשלחה תמונה" : m.t); p.dir = "auto";
+      if (m.from !== prev) { const w = el("div", "bw", m.from === "us" ? "מניילנד" : l.name); w.dir = "auto"; b.append(w); }
+      b.append(p); cv.append(b); prev = m.from;
+    }
+    if (l.status === "new") cv.append(el("div", "sep", "עוד לא ענינו. ייענה בסבב הקרוב."));
+    det.append(cv);
+  } else {
+    det.append(box("מה ביקשו", l.asked), box("מה ענינו", l.reply || (l.status === "new" ? "עוד לא ענינו. ייענה בסבב הקרוב." : "לא ענינו, כי זה לא רלוונטי.")));
+  }
   if (l.followup) det.append(box("מה קרה אחר כך", l.followup, true));
   const facts = "פנייה ראשונה: " + fmtDay(l.date) + (l.handle ? " · @" + l.handle : "");
   const f = el("div", "box full"); const fp = el("p", null, facts); fp.dir = "auto"; f.append(fp); f.style.background = "transparent"; f.style.padding = "0 4px";
@@ -428,6 +468,15 @@ document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", ()
   document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); render();
 }));
 $("#q").addEventListener("input", () => { shown = 25; render(); });
+const goFilter = (f) => {
+  filter = f; shown = 25; $("#q").value = "";
+  document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.f === f));
+  render(); $("#all").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+document.querySelectorAll(".stat[data-go]").forEach((c) => {
+  c.addEventListener("click", () => goFilter(c.dataset.go));
+  c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goFilter(c.dataset.go); } });
+});
 $("#moreBtn").addEventListener("click", () => { shown += 25; render(); });
 
 /* browser push notifications (web push). The subscription goes to a private mailbox that the round reads. */
