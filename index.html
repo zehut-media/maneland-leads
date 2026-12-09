@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Maneland · לידים מאינסטגרם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F6F1E9; --shell:rgba(58,42,30,.045); --panel:#FFFCF7; --ink:#2B211A; --muted:#87796C; --faint:#B5A99C;
+  --line:rgba(58,42,30,.09); --accent:#A8734A; --accent-soft:rgba(168,115,74,.12);
+  --ok:#4F7A5A; --ok-soft:rgba(79,122,90,.12); --warn:#B8812B; --warn-soft:rgba(184,129,43,.14);
+  --off:#9C948B; --off-soft:rgba(156,148,139,.13);
+  --hl:inset 0 1px 0 rgba(255,255,255,.8); --shadow:0 18px 50px -24px rgba(58,42,30,.18);
+  --ease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17120E; --shell:rgba(255,240,225,.04); --panel:#211A15; --ink:#F2E9DF; --muted:#A8998B; --faint:#6F6359;
+  --line:rgba(255,240,225,.08); --accent:#D29B6E; --accent-soft:rgba(210,155,110,.14);
+  --ok:#8DBB97; --ok-soft:rgba(141,187,151,.13); --warn:#E0AE5A; --warn-soft:rgba(224,174,90,.14);
+  --off:#9B9188; --off-soft:rgba(155,145,136,.13);
+  --hl:inset 0 1px 0 rgba(255,255,255,.04); --shadow:0 18px 50px -24px rgba(0,0,0,.6); color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Fredoka","Assistant",system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-block:56px 96px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:500;letter-spacing:.32em;font-size:13px;direction:ltr}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:13px;
+  background:var(--shell);box-shadow:0 0 0 1px var(--line);color:var(--muted)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+
+/* hero */
+.hero{padding-block:64px 40px;max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 12px;display:inline-block}
+h1{font-weight:500;font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:18px 0 18px;letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);margin:0;font-weight:300;text-wrap:pretty}
+.lede b{color:var(--ink);font-weight:500}
+.meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:14px;border:0;cursor:pointer;color:var(--ink);background:var(--panel);
+  border-radius:999px;padding:8px 8px 8px 16px;display:inline-flex;align-items:center;gap:10px;
+  box-shadow:0 0 0 1px var(--line),var(--hl);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn .ico{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn:hover .ico{transform:translateX(-2px) scale(1.06)}
+
+/* period tabs */
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--shell);box-shadow:0 0 0 1px var(--line);gap:2px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:6px 16px;border-radius:999px;cursor:pointer;transition:background .45s var(--ease),color .45s var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(58,42,30,.08),var(--hl)}
+
+/* bezel cards */
+.shell{background:var(--shell);border-radius:28px;padding:6px;box-shadow:0 0 0 1px var(--line)}
+.core{background:var(--panel);border-radius:22px;box-shadow:var(--hl),var(--shadow);height:100%}
+
+/* stats bento */
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:28px}
+.stat .core{padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:150px}
+.stat.big{grid-row:span 2}
+.stat.big .core{min-height:314px}
+.stat .label{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.stat .value{font-size:56px;font-weight:500;line-height:1}
+.stat.big .value{font-size:clamp(72px,10vw,112px);color:var(--accent)}
+.stat .sub{font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+
+/* waiting */
+.section{margin-top:72px}
+.section h2{font-weight:500;font-size:26px;margin:0 0 6px}
+.section .hint{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+/* toolbar */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;border:0;cursor:pointer;border-radius:999px;padding:7px 14px;background:transparent;color:var(--muted);
+  box-shadow:0 0 0 1px var(--line);transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease)}
+.chip .n{opacity:.7;margin-inline-start:6px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.search{margin-inline-start:auto;font:inherit;font-size:14px;border:0;border-radius:999px;padding:8px 16px;width:220px;max-width:100%;
+  background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.search:focus{outline:2px solid var(--accent-soft)}
+
+/* rows */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--panel);border-radius:20px;box-shadow:0 0 0 1px var(--line),var(--hl);overflow:hidden;transition:box-shadow .5s var(--ease)}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:18px;align-items:center;padding:16px 20px}
+.row summary::-webkit-details-marker{display:none}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:500;font-size:15px;background:var(--accent-soft);color:var(--accent)}
+.who .nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .sm{font-size:13px;color:var(--muted)}
+.asked{color:var(--muted);font-size:15px;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:13px;border-radius:999px;padding:4px 11px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.b-lead{background:var(--accent-soft);color:var(--accent)}
+.b-check{background:var(--warn-soft);color:var(--warn)}
+.b-not{background:var(--off-soft);color:var(--off)}
+.s-whatsapp,.s-replied{background:var(--ok-soft);color:var(--ok)}
+.s-new{background:var(--warn-soft);color:var(--warn)}
+.s-noreply{background:var(--off-soft);color:var(--off)}
+.detail{padding:0 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--shell);border-radius:16px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-weight:500;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.box p{margin:0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.box.full{grid-column:1/-1}
+.row[open]{box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.more{display:block;margin:18px auto 0}
+
+/* legend */
+.legend{margin-top:72px;color:var(--muted);font-size:14px}
+.legend summary{cursor:pointer;color:var(--ink)}
+.legend dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;margin:16px 0 0}
+.legend dt{display:flex}.legend dd{margin:0}
+footer{margin-top:40px;color:var(--faint);font-size:13px}
+
+/* gate */
+.gate{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.gate .shell{width:min(420px,100%)}
+.gate .core{padding:36px 32px;text-align:center}
+.gate h1{font-size:30px;margin:14px 0 8px}
+.gate p{color:var(--muted);margin:0 0 22px}
+.gate input{font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;width:100%;border:0;border-radius:999px;padding:12px 18px;
+  background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line);direction:ltr}
+.gate input::placeholder{letter-spacing:normal;color:var(--faint)}
+.gate .btn{margin-top:14px;justify-content:center;width:100%;padding:12px 16px;background:var(--ink);color:var(--bg);box-shadow:none}
+.gate .err{color:#B4513C;font-size:14px;margin-top:12px;min-height:1.4em}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;
+  background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;font-size:15px;box-shadow:var(--shadow);
+  transition:transform .7s var(--ease),opacity .7s var(--ease);z-index:20;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .rise.in{opacity:1;transform:none;filter:none}
+}
+@media (max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat.big{grid-column:1/-1;grid-row:auto}
+  .stat.big .core{min-height:0}
+  .row summary{grid-template-columns:1fr;gap:10px}
+  .badges{justify-content:flex-start}
+  .detail{grid-template-columns:1fr}
+  .search{margin-inline-start:0;width:100%}
+  .hero{padding-block:40px 24px}
+}
+@media (max-width:420px){ .stats{grid-template-columns:1fr} .stat .value{font-size:46px} }
+</style>
+</head>
+<body>
+
+<section class="gate" id="gate">
+  <div class="shell"><div class="core">
+    <div class="brand">MANELAND</div>
+    <h1>לידים מאינסטגרם</h1>
+    <p>הקוד נשלח אליכם מהצוות. צריך להקליד אותו פעם אחת בכל מכשיר.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="code" inputmode="text" placeholder="קוד כניסה" aria-label="קוד כניסה">
+      <button class="btn" type="submit">כניסה</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </div></div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="top">
+    <div class="brand">MANELAND</div>
+    <span class="pill"><span class="live-dot"></span><span id="updated">—</span></span>
+  </div>
+
+  <header class="hero rise">
+    <span class="eyebrow">פניות באינסטגרם · @maneland_hair</span>
+    <h1>מה קורה בפניות</h1>
+    <p class="lede" id="lede">—</p>
+    <div class="meta">
+      <div class="seg" role="group" aria-label="תקופה">
+        <button data-period="7" aria-pressed="true">7 ימים</button>
+        <button data-period="30" aria-pressed="false">30 יום</button>
+        <button data-period="all" aria-pressed="false">הכול</button>
+      </div>
+      <button class="btn" id="notifyBtn" type="button">התראות על פניות חדשות <span class="ico" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span></button>
+    </div>
+  </header>
+
+  <section class="stats rise" aria-label="מספרים">
+    <div class="shell stat big"><div class="core">
+      <div class="label"><span class="dot" style="background:var(--accent)"></span>לידים רלוונטיים</div>
+      <div><div class="value num" id="kLeads">—</div>
+      <div class="sub" id="kLeadsSub">—</div></div>
+      <div class="bar" id="kBar" aria-hidden="true"></div>
+    </div></div>
+    <div class="shell stat"><div class="core">
+      <div class="label"><span class="dot" style="background:var(--ok)"></span>הועברו לצוות המכירות</div>
+      <div class="value num" id="kWa">—</div>
+      <div class="sub">קיבלו תשובה ואת מספר הוואטסאפ</div>
+    </div></div>
+    <div class="shell stat"><div class="core">
+      <div class="label"><span class="dot" style="background:var(--warn)"></span>ממתינות לתשובה</div>
+      <div class="value num" id="kNew">—</div>
+      <div class="sub" id="kNewSub">—</div>
+    </div></div>
+    <div class="shell stat"><div class="core">
+      <div class="label"><span class="dot" style="background:var(--ok)"></span>קיבלו תשובה</div>
+      <div class="value num" id="kReplied">—</div>
+      <div class="sub" id="kRepliedSub">—</div>
+    </div></div>
+    <div class="shell stat"><div class="core">
+      <div class="label"><span class="dot" style="background:var(--off)"></span>לא רלוונטיות</div>
+      <div class="value num" id="kNot">—</div>
+      <div class="sub">ספקים, הצעות שירות ותגובות כלליות</div>
+    </div></div>
+  </section>
+
+  <section class="section rise" id="waitingSec" hidden>
+    <h2>ממתינות לתשובה</h2>
+    <p class="hint">הודעות שנכנסו ועוד לא קיבלו תשובה. הן ייענו בסבב הקרוב.</p>
+    <div class="list" id="waiting"></div>
+  </section>
+
+  <section class="section rise" id="all">
+    <h2>כל הפניות</h2>
+    <p class="hint">לחיצה על פנייה פותחת מה ביקשו ומה ענינו.</p>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="סינון">
+        <button class="chip" data-f="all" aria-pressed="true">הכול<span class="n num"></span></button>
+        <button class="chip" data-f="lead" aria-pressed="false">לידים רלוונטיים<span class="n num"></span></button>
+        <button class="chip" data-f="check" aria-pressed="false">לבדיקה<span class="n num"></span></button>
+        <button class="chip" data-f="not" aria-pressed="false">לא רלוונטי<span class="n num"></span></button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="חיפוש לפי שם" aria-label="חיפוש לפי שם">
+    </div>
+    <div class="list" id="list"></div>
+    <button class="btn more" id="moreBtn" type="button" hidden>להציג עוד <span class="ico" aria-hidden="true">↓</span></button>
+  </section>
+
+  <details class="legend">
+    <summary>מה אומר כל סימון</summary>
+    <dl>
+      <dt><span class="badge b-lead">ליד רלוונטי</span></dt><dd>פאנית, מותג פאות או עסק שיכולים לקנות שיער.</dd>
+      <dt><span class="badge b-check">לבדיקה</span></dt><dd>עוד לא ברור אם זה ליד, למשל מי שכתבה רק "היי".</dd>
+      <dt><span class="badge b-not">לא ליד</span></dt><dd>ספקים שמציעים לנו שיער, הצעות שירות, מחמאות ותיוגים.</dd>
+      <dt><span class="badge s-whatsapp">הועבר לוואטסאפ</span></dt><dd>קיבלו תשובה עם המספר של צוות המכירות. ההמשך קורה בוואטסאפ.</dd>
+      <dt><span class="badge s-replied">נענתה</span></dt><dd>קיבלו תשובה באינסטגרם.</dd>
+      <dt><span class="badge s-new">ממתינה</span></dt><dd>נכנסה ועוד לא קיבלה תשובה.</dd>
+      <dt><span class="badge s-noreply">לא נענתה</span></dt><dd>לא רלוונטי, ולכן לא ענינו.</dd>
+    </dl>
+  </details>
+  <footer>הדף מתעדכן אחרי כל סבב תשובות: בימים א׳–ו׳ ב-08:30 וב-18:30, ובכל פעם שנשלחות תשובות.</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+const TOPIC = "mnl-leads-8d761f7ad7a1a5912e";
+const KEY = "mnl-leads-code";
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+const REL = { lead: ["ליד רלוונטי", "b-lead"], check: ["לבדיקה", "b-check"], not: ["לא ליד", "b-not"] };
+const ST = { whatsapp: ["הועבר לוואטסאפ", "s-whatsapp"], replied: ["נענתה", "s-replied"], new: ["ממתינה", "s-new"], noreply: ["לא נענתה", "s-noreply"] };
+const CH = { dm: "הודעה פרטית", comment: "תגובה בפוסט", tag: "תיוג בסטורי", story: "תגובה לסטורי" };
+
+let DATA = null, period = "7", filter = "all", shown = 25, lastStamp = null;
+
+/* ---------- decrypt ---------- */
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decrypt(pack, code) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(pack.salt), iterations: pack.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(pack.iv) }, key, b64(pack.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function load(code) {
+  const res = await fetch("data.enc.json?t=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) throw new Error("fetch");
+  return decrypt(await res.json(), code);
+}
+function getCode() { try { return localStorage.getItem(KEY); } catch { return null; } }
+function setCode(c) { try { localStorage.setItem(KEY, c); } catch {} }
+
+/* ---------- dates ---------- */
+const DAY = 864e5;
+const toDate = (s) => new Date(s + "T12:00:00");
+const fmtDay = (s) => { const d = toDate(s); return d.getDate() + "." + (d.getMonth() + 1); };
+function relDay(s, now) {
+  const diff = Math.round((toDate(now.toISOString().slice(0, 10)) - toDate(s)) / DAY);
+  if (diff <= 0) return "היום"; if (diff === 1) return "אתמול"; if (diff < 7) return "לפני " + diff + " ימים";
+  return fmtDay(s);
+}
+
+/* ---------- render ---------- */
+function inPeriod(l, now) {
+  if (period === "all") return true;
+  return (now - toDate(l.last)) / DAY <= +period;
+}
+function render() {
+  if (!DATA) return;
+  const now = new Date(DATA.updated);
+  const all = DATA.leads;
+  const P = all.filter((l) => inPeriod(l, now));
+  const cnt = (f) => P.filter(f).length;
+  const leads = cnt((l) => l.relevance === "lead");
+  const wa = cnt((l) => l.status === "whatsapp");
+  const waiting = all.filter((l) => l.status === "new");
+  const replied = cnt((l) => l.status === "whatsapp" || l.status === "replied");
+  const notRel = cnt((l) => l.relevance === "not");
+  const leadsAnswered = cnt((l) => l.relevance === "lead" && (l.status === "whatsapp" || l.status === "replied"));
+  const label = period === "7" ? "ב-7 הימים האחרונים" : period === "30" ? "ב-30 הימים האחרונים" : "מאז שהתחלנו לעקוב";
+
+  const upd = new Date(DATA.updated);
+  $("#updated").textContent = "עודכן " + relDay(DATA.updated.slice(0, 10), new Date()) + " ב-" +
+    upd.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" });
+
+  // lede
+  const lede = $("#lede"); lede.replaceChildren();
+  const b = (t) => el("b", "num", String(t));
+  lede.append(label + " נכנסו ", b(P.length), " פניות, ומהן ", b(leads), " לידים רלוונטיים. ");
+  if (leads && leadsAnswered === leads) lede.append("כל הלידים קיבלו תשובה.");
+  else if (leads) lede.append(b(leadsAnswered), " מהם קיבלו תשובה.");
+  if (waiting.length) lede.append(" ", b(waiting.length), waiting.length === 1 ? " הודעה ממתינה לסבב הקרוב." : " הודעות ממתינות לסבב הקרוב.");
+
+  $("#kLeads").textContent = leads;
+  $("#kLeadsSub").textContent = P.length ? "מתוך " + P.length + " פניות" : "אין פניות בתקופה הזו";
+  $("#kWa").textContent = wa;
+  $("#kNew").textContent = waiting.length;
+  $("#kNewSub").textContent = waiting.length ? "ייענו בסבב הקרוב" : "אין הודעות שמחכות";
+  $("#kReplied").textContent = replied;
+  $("#kRepliedSub").textContent = P.length ? Math.round((replied / P.length) * 100) + "% מהפניות" : "—";
+  $("#kNot").textContent = notRel;
+
+  const bar = $("#kBar"); bar.replaceChildren();
+  [["lead", "var(--accent)"], ["check", "var(--warn)"], ["not", "var(--faint)"]].forEach(([k, c]) => {
+    const n = cnt((l) => l.relevance === k); if (!n) return;
+    const i = el("i"); i.style.width = (n / P.length) * 100 + "%"; i.style.background = c; bar.append(i);
+  });
+
+  // waiting
+  $("#waitingSec").hidden = !waiting.length;
+  $("#waiting").replaceChildren(...waiting.map((l) => row(l, now)));
+
+  // chips counts
+  document.querySelectorAll(".chip").forEach((c) => {
+    const f = c.dataset.f; $(".n", c).textContent = f === "all" ? P.length : cnt((l) => l.relevance === f);
+  });
+
+  const q = $("#q").value.trim().toLowerCase();
+  const rows = P.filter((l) => (filter === "all" || l.relevance === filter) &&
+    (!q || (l.name + " " + (l.handle || "")).toLowerCase().includes(q)));
+  const list = $("#list");
+  list.replaceChildren(...rows.slice(0, shown).map((l) => row(l, now)));
+  if (!rows.length) list.append(el("div", "empty", "אין פניות שמתאימות לסינון הזה."));
+  $("#moreBtn").hidden = rows.length <= shown;
+}
+
+function row(l, now) {
+  const d = el("details", "row");
+  const s = el("summary");
+  const who = el("div", "who");
+  const av = el("div", "avatar", (l.name.trim()[0] || "?").toUpperCase());
+  const t = el("div"); t.style.minWidth = "0";
+  const nm = el("div", "nm", l.name); nm.dir = "auto";
+  t.append(nm, el("div", "sm", relDay(l.last, now) + " · " + (CH[l.channel] || "הודעה")));
+  who.append(av, t);
+  const asked = el("div", "asked", l.asked);
+  const badges = el("div", "badges");
+  const r = REL[l.relevance] || REL.check, st = ST[l.status] || ST.new;
+  badges.append(el("span", "badge " + r[1], r[0]), el("span", "badge " + st[1], st[0]));
+  s.append(who, asked, badges);
+  d.append(s);
+  const det = el("div", "detail");
+  const box = (h, p, full) => { const x = el("div", "box" + (full ? " full" : "")); const pp = el("p", null, p); pp.dir = "auto"; x.append(el("h4", null, h), pp); return x; };
+  det.append(box("מה ביקשו", l.asked), box("מה ענינו", l.reply || (l.status === "new" ? "עוד לא ענינו. ייענה בסבב הקרוב." : "לא ענינו, כי זה לא רלוונטי.")));
+  if (l.followup) det.append(box("מה קרה אחר כך", l.followup, true));
+  const facts = "פנייה ראשונה: " + fmtDay(l.date) + (l.handle ? " · @" + l.handle : "");
+  const f = el("div", "box full"); const fp = el("p", null, facts); fp.dir = "auto"; f.append(fp); f.style.background = "transparent"; f.style.padding = "0 4px";
+  det.append(f);
+  d.append(det);
+  return d;
+}
+
+/* ---------- ui ---------- */
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 5000); }
+document.querySelectorAll(".seg button").forEach((bt) => bt.addEventListener("click", () => {
+  period = bt.dataset.period; shown = 25;
+  document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === bt)); render();
+}));
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+  filter = c.dataset.f; shown = 25;
+  document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c)); render();
+}));
+$("#q").addEventListener("input", () => { shown = 25; render(); });
+$("#moreBtn").addEventListener("click", () => { shown += 25; render(); });
+
+/* notifications: ntfy topic (push to phone/browser) + live updates while the page is open */
+$("#notifyBtn").addEventListener("click", async () => {
+  try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch {}
+  window.open("https://ntfy.sh/" + TOPIC, "_blank", "noopener");
+});
+function listen(code) {
+  if (!("EventSource" in window)) return;
+  const es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse");
+  es.onmessage = async (ev) => {
+    let m = {}; try { m = JSON.parse(ev.data); } catch {}
+    if (m.event && m.event !== "message") return;
+    await refresh(code, true);
+    const text = m.message || "יש עדכון בפניות";
+    toast(text);
+    try { if (document.hidden && Notification.permission === "granted") new Notification("Maneland · פניות", { body: text }); } catch {}
+  };
+}
+async function refresh(code, quiet) {
+  try { const d = await load(code); if (d.updated !== lastStamp) { DATA = d; lastStamp = d.updated; render(); if (!quiet && lastStamp) {} } } catch {}
+}
+function reveal() {
+  const els = document.querySelectorAll(".rise");
+  if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+  els.forEach((e) => io.observe(e));
+}
+
+async function start(code) {
+  DATA = await load(code); lastStamp = DATA.updated;
+  $("#gate").hidden = true; $("#app").hidden = false;
+  render(); reveal(); listen(code);
+  setInterval(() => refresh(code, true), 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(code, true); });
+}
+
+$("#gateForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); const code = $("#code").value.trim(); $("#err").textContent = "";
+  try { await start(code); setCode(code); } catch { $("#err").textContent = "הקוד לא נכון. כדאי לבדוק אותו ולנסות שוב."; }
+});
+const saved = getCode();
+if (saved) start(saved).catch(() => { $("#gate").hidden = false; });
+})();
+</script>
+</body>
+</html>
